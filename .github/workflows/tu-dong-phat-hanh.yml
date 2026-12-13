@@ -1,6 +1,7 @@
 # Tự động tạo bản phát hành trên GitHub khi congcu365.com có bản mới.
 # Mỗi giờ đọc https://congcu365.com/van-phong-nhe/latest.json; nếu số phiên bản chưa có Release
 # thì tải 3 bộ cài từ congcu365.com/downloads về, tạo Release vX.Y.Z kèm nội dung thay đổi.
+# Nếu Release đã có nhưng bộ cài trên website được thay (cùng số phiên bản, sửa lỗi) thì cập nhật lại tệp trong Release.
 # Có thể chạy tay: tab Actions → "Tự động phát hành" → Run workflow.
 name: Tự động phát hành
 
@@ -31,7 +32,17 @@ jobs:
           case "$V" in ''|null|*[!0-9.]*) echo "latest.json không hợp lệ"; exit 1;; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Đã có Release v$V, không làm gì."; echo "skip=1" >> "$GITHUB_OUTPUT"
+            echo "exists=1" >> "$GITHUB_OUTPUT"
+            # cùng số phiên bản nhưng bộ cài trên website đã được thay (sửa lỗi): so dung lượng để cập nhật lại tệp trong Release
+            CHANGED=0
+            for pair in "VanPhongNhe_Windows_x64.zip:windows" "VanPhongNhe_macOS.zip:mac" "VanPhongNhe.apk:apk"; do
+              f=${pair%%:*}; k=${pair##*:}
+              web=$(curl -fsIL "https://congcu365.com/downloads/$f" | tr -d '\r' | awk 'tolower($1)=="content-length:"{n=$2} END{print n}')
+              gh_size=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq ".assets[] | select(.name|test(\"$k\";\"i\")) | .size" | head -1)
+              echo "$f: website=$web github=$gh_size"
+              if [ -n "$web" ] && [ "$web" != "$gh_size" ]; then CHANGED=1; fi
+            done
+            if [ "$CHANGED" = "0" ]; then echo "Release v$V đã khớp website, không làm gì."; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           fi
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,7 +71,14 @@ jobs:
             echo "## Có gì mới"
             jq -r '.notes[] | "- " + .' ../latest.json
           } > notes.md
-          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --title "Văn Phòng Nhẹ $V" --notes-file notes.md --latest \
-            "VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" SHA256SUMS.txt
+          FILES=("VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" SHA256SUMS.txt)
+          if [ "${{ steps.v.outputs.exists }}" = "1" ]; then
+            # thay bộ cài cũ trong Release bằng bộ cài mới trên website
+            gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Ei 'windows|mac|\.apk$|sha256' | while read -r n; do gh release delete-asset "v$V" "$n" --repo "$GITHUB_REPOSITORY" -y; done
+            gh release upload "v$V" --repo "$GITHUB_REPOSITORY" --clobber "${FILES[@]}"
+            gh release edit "v$V" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          else
+            gh release create "v$V" --repo "$GITHUB_REPOSITORY" --title "Văn Phòng Nhẹ $V" --notes-file notes.md --latest "${FILES[@]}"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
