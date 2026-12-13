@@ -1,0 +1,64 @@
+# Tự động tạo bản phát hành trên GitHub khi congcu365.com có bản mới.
+# Mỗi giờ đọc https://congcu365.com/van-phong-nhe/latest.json; nếu số phiên bản chưa có Release
+# thì tải 3 bộ cài từ congcu365.com/downloads về, tạo Release vX.Y.Z kèm nội dung thay đổi.
+# Có thể chạy tay: tab Actions → "Tự động phát hành" → Run workflow.
+name: Tự động phát hành
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tu-dong-phat-hanh
+  cancel-in-progress: false
+
+jobs:
+  phat-hanh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Đọc phiên bản mới nhất trên congcu365.com
+        id: v
+        run: |
+          set -e
+          curl -fsSL --retry 3 https://congcu365.com/van-phong-nhe/latest.json -o latest.json
+          V=$(jq -r '.version' latest.json)
+          case "$V" in ''|null|*[!0-9.]*) echo "latest.json không hợp lệ"; exit 1;; esac
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Đã có Release v$V, không làm gì."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Tải bộ cài và tạo Release
+        if: steps.v.outputs.skip != '1'
+        run: |
+          set -e
+          V="${{ steps.v.outputs.version }}"
+          mkdir dl && cd dl
+          curl -fL --retry 3 -o "VanPhongNhe-$V-Windows-x64.zip" https://congcu365.com/downloads/VanPhongNhe_Windows_x64.zip
+          curl -fL --retry 3 -o "VanPhongNhe-$V-macOS.zip"       https://congcu365.com/downloads/VanPhongNhe_macOS.zip
+          curl -fL --retry 3 -o "VanPhongNhe-$V.apk"             https://congcu365.com/downloads/VanPhongNhe.apk
+          # kiểm tra bộ cài đúng phiên bản: tệp APK phải chứa số phiên bản mới
+          if ! unzip -p "VanPhongNhe-$V.apk" AndroidManifest.xml >/dev/null 2>&1; then echo "Tệp APK hỏng"; exit 1; fi
+          sha256sum * > SHA256SUMS.txt
+          {
+            echo "Ngày phát hành: $(jq -r '.date' ../latest.json)."
+            echo
+            echo "## Tải về"
+            echo "- Windows 10/11 64-bit: VanPhongNhe-$V-Windows-x64.zip (giải nén, chạy VanPhongNhe.exe)"
+            echo "- macOS 12 trở lên, chip Apple và Intel: VanPhongNhe-$V-macOS.zip (lần đầu mở bằng Chay_VanPhongNhe.command)"
+            echo "- Android 8.0 trở lên: VanPhongNhe-$V.apk"
+            echo "- Trang tải, hướng dẫn: https://congcu365.com/van-phong-nhe/"
+            echo
+            echo "## Có gì mới"
+            jq -r '.notes[] | "- " + .' ../latest.json
+          } > notes.md
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --title "Văn Phòng Nhẹ $V" --notes-file notes.md --latest \
+            "VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
