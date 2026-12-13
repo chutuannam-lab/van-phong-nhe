@@ -58,6 +58,9 @@ jobs:
           curl -fL --retry 3 -o "VanPhongNhe-$V.apk"             https://congcu365.com/downloads/VanPhongNhe.apk
           # kiểm tra bộ cài đúng phiên bản: tệp APK phải chứa số phiên bản mới
           if ! unzip -p "VanPhongNhe-$V.apk" AndroidManifest.xml >/dev/null 2>&1; then echo "Tệp APK hỏng"; exit 1; fi
+          # Bộ tài liệu (nếu latest.json có khai báo files.docs)
+          DOCS=$(jq -r '.files.docs // empty' ../latest.json)
+          if [ -n "$DOCS" ]; then curl -fL --retry 3 -o "VanPhongNhe-$V-TaiLieu.zip" "$DOCS" || rm -f "VanPhongNhe-$V-TaiLieu.zip"; fi
           sha256sum * > SHA256SUMS.txt
           {
             echo "Ngày phát hành: $(jq -r '.date' ../latest.json)."
@@ -66,15 +69,17 @@ jobs:
             echo "- Windows 10/11 64-bit: VanPhongNhe-$V-Windows-x64.zip (giải nén, chạy VanPhongNhe.exe)"
             echo "- macOS 12 trở lên, chip Apple và Intel: VanPhongNhe-$V-macOS.zip (lần đầu mở bằng Chay_VanPhongNhe.command)"
             echo "- Android 8.0 trở lên: VanPhongNhe-$V.apk"
+            [ -f "VanPhongNhe-$V-TaiLieu.zip" ] && echo "- Bộ tài liệu (hướng dẫn sử dụng, câu hỏi thường gặp, chính sách): VanPhongNhe-$V-TaiLieu.zip"
             echo "- Trang tải, hướng dẫn: https://congcu365.com/van-phong-nhe/"
             echo
             echo "## Có gì mới"
             jq -r '.notes[] | "- " + .' ../latest.json
           } > notes.md
           FILES=("VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" SHA256SUMS.txt)
+          [ -f "VanPhongNhe-$V-TaiLieu.zip" ] && FILES+=("VanPhongNhe-$V-TaiLieu.zip")
           if [ "${{ steps.v.outputs.exists }}" = "1" ]; then
             # thay bộ cài cũ trong Release bằng bộ cài mới trên website
-            gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Ei 'windows|mac|\.apk$|sha256' | while read -r n; do gh release delete-asset "v$V" "$n" --repo "$GITHUB_REPOSITORY" -y; done
+            gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Ei 'windows|mac|\.apk$|sha256|tailieu' | while read -r n; do gh release delete-asset "v$V" "$n" --repo "$GITHUB_REPOSITORY" -y; done
             gh release upload "v$V" --repo "$GITHUB_REPOSITORY" --clobber "${FILES[@]}"
             gh release edit "v$V" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
           else
