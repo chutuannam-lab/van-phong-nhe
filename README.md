@@ -16,11 +16,11 @@ Bản Windows và macOS chưa ký số nhà phát hành nên lần đầu mở c
 
 ## Có gì
 
-- **Văn bản:** kho mẫu theo NĐ 30/2020, HD 05 và mẫu Mặt trận; chuẩn hóa thể thức một lần bấm (phần đầu, tên loại – trích yếu, Kính gửi, khoảng ký); soát lỗi văn phong; bảng biểu kéo mọi cạnh, chèn hàng, cột bằng dấu ⊕; hình vẽ để minh họa, vẽ hình học; xem trước khi in; lưu Word (.docx).
+- **Văn bản:** kho mẫu theo NĐ 30/2020, HD 05 và mẫu Mặt trận; chuẩn hóa thể thức một lần bấm (phần đầu, tên loại – trích yếu, Kính gửi, khổ nội dung căn đều, lùi 1 tab, không để dòng cuối 1 chữ, khoảng ký); viết tắt bằng chuột phải (SKHCN, SKH&CN); chú thích cuối trang cỡ 10 như Word; soát lỗi văn phong; bảng biểu kéo mọi cạnh, chèn hàng, cột bằng dấu ⊕; hình vẽ để minh họa, vẽ hình học; xem trước khi in; phím tắt quen dùng như Word, Excel (Ctrl + / xem bảng phím tắt); Lưu thẳng vào tệp đang mở, Lưu thành mới hỏi nơi lưu; lưu Word (.docx).
 - **Bảng tính:** công thức thông dụng, tổng hợp số liệu từ nhiều tệp, tự nới cột, tự căn khổ giấy; lưu Excel (.xlsx).
 - **Trình chiếu:** bộ mẫu, trình chiếu toàn màn hình; lưu PowerPoint (.pptx).
 - **Xem PDF:** chú thích, ký, gộp, tách; chuyển PDF có lớp chữ (kể cả văn bản điện tử ký số) sang Word, Excel không cần OCR; nhận dạng chữ (OCR) tiếng Việt cho bản scan.
-- **Kết nối AI (tùy chọn, tắt sẵn):** OpenRouter, ChatGPT, Claude, Gemini, DeepSeek, MiniMax, Groq, Mistral, Grok, Qwen hoặc AI chạy trên máy; dùng khóa API của chính người dùng; văn bản có dấu MẬT bị khóa.
+- **Kết nối AI (tùy chọn, tắt sẵn):** OpenRouter, ChatGPT, Claude, Gemini, DeepSeek, MiniMax, Groq, Mistral, Grok, Qwen hoặc AI chạy trên máy; dùng khóa API của chính người dùng; kết quả có bảng so sánh nội dung cũ, mới (phần bỏ bôi đỏ nhạt, phần thêm bôi xanh nhạt); văn bản có dấu MẬT bị khóa.
 
 ## Quyền riêng tư
 
