@@ -24,7 +24,9 @@ jobs:
         id: v
         run: |
           set -e
-          curl -fsSL --retry 3 https://congcu365.com/van-phong-nhe/latest.json -o latest.json
+          if ! curl -fsSL --retry 3 https://congcu365.com/van-phong-nhe/latest.json -o latest.json; then
+            echo "Chưa đọc được latest.json trên congcu365.com, để lần sau."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           V=$(jq -r '.version' latest.json)
           case "$V" in ''|null|*[!0-9.]*) echo "latest.json không hợp lệ"; exit 1;; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
