@@ -20,7 +20,7 @@ Bản Windows và macOS chưa ký số nhà phát hành nên lần đầu mở c
 - **Bảng tính:** công thức thông dụng, tổng hợp số liệu từ nhiều tệp, tự nới cột, tự căn khổ giấy; lưu Excel (.xlsx).
 - **Trình chiếu:** bộ mẫu, trình chiếu toàn màn hình; lưu PowerPoint (.pptx).
 - **Xem PDF:** chú thích, ký, gộp, tách; chuyển PDF có lớp chữ (kể cả văn bản điện tử ký số) sang Word, Excel không cần OCR; nhận dạng chữ (OCR) tiếng Việt cho bản scan.
-- **Kết nối AI (tùy chọn, tắt sẵn):** OpenRouter, ChatGPT, Claude, Gemini, DeepSeek, Groq, Mistral, Grok, Qwen hoặc AI chạy trên máy; dùng khóa API của chính người dùng; văn bản có dấu MẬT bị khóa.
+- **Kết nối AI (tùy chọn, tắt sẵn):** OpenRouter, ChatGPT, Claude, Gemini, DeepSeek, MiniMax, Groq, Mistral, Grok, Qwen hoặc AI chạy trên máy; dùng khóa API của chính người dùng; văn bản có dấu MẬT bị khóa.
 
 ## Quyền riêng tư
 
