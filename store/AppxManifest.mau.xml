@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mẫu khai báo gói MSIX của Văn Phòng Nhẹ. TaoGoiMSIX.cmd tự thay các giá trị __...__ bằng nội dung trong ThongTinStore.txt -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  IgnorableNamespaces="uap rescap uap5">
+  <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Văn Phòng Nhẹ</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY__</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="vi-VN" />
+  </Resources>
+  <Applications>
+    <Application Id="VanPhongNhe" Executable="VanPhongNhe.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Văn Phòng Nhẹ" Description="Soạn văn bản chuẩn thể thức, bảng tính, trình chiếu, xem PDF; chạy không cần mạng"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="Văn Phòng Nhẹ" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="vanban">
+            <uap:DisplayName>Văn bản</uap:DisplayName>
+            <uap:Logo>Assets\van-ban.png</uap:Logo>
+            <uap:SupportedFileTypes><uap:FileType>.docx</uap:FileType><uap:FileType>.doc</uap:FileType><uap:FileType>.rtf</uap:FileType><uap:FileType>.odt</uap:FileType></uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="bangtinh">
+            <uap:DisplayName>Bảng tính</uap:DisplayName>
+            <uap:Logo>Assets\bang-tinh.png</uap:Logo>
+            <uap:SupportedFileTypes><uap:FileType>.xlsx</uap:FileType><uap:FileType>.xls</uap:FileType><uap:FileType>.csv</uap:FileType><uap:FileType>.ods</uap:FileType></uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="trinhchieu">
+            <uap:DisplayName>Trình chiếu</uap:DisplayName>
+            <uap:Logo>Assets\trinh-chieu.png</uap:Logo>
+            <uap:SupportedFileTypes><uap:FileType>.pptx</uap:FileType><uap:FileType>.ppt</uap:FileType><uap:FileType>.odp</uap:FileType></uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="pdf">
+            <uap:DisplayName>PDF</uap:DisplayName>
+            <uap:Logo>Assets\pdf.png</uap:Logo>
+            <uap:SupportedFileTypes><uap:FileType>.pdf</uap:FileType></uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="VanPhongNhe.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias><uap5:ExecutionAlias Alias="vanphongnhe.exe" /></uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>
