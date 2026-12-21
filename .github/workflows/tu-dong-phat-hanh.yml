@@ -35,7 +35,7 @@ jobs:
             echo "exists=1" >> "$GITHUB_OUTPUT"
             # cùng số phiên bản nhưng bộ cài trên website đã được thay (sửa lỗi): so dung lượng để cập nhật lại tệp trong Release
             CHANGED=0
-            for pair in "VanPhongNhe_Windows_x64.zip:windows" "VanPhongNhe_macOS.zip:mac" "VanPhongNhe.apk:apk"; do
+            for pair in "VanPhongNhe_Windows_x64.zip:windows" "VanPhongNhe_macOS.zip:mac" "VanPhongNhe.apk:apk" "VanPhongNhe_Linux_x64.tar.gz:linux-x64" "van-phong-nhe_amd64.deb:linux-amd64"; do
               f=${pair%%:*}; k=${pair##*:}
               web=$(curl -fsIL "https://congcu365.com/downloads/$f" | tr -d '\r' | awk 'tolower($1)=="content-length:"{n=$2} END{print n}')
               gh_size=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq ".assets[] | select(.name|test(\"$k\";\"i\")) | .size" | head -1)
@@ -56,6 +56,8 @@ jobs:
           curl -fL --retry 3 -o "VanPhongNhe-$V-Windows-x64.zip" https://congcu365.com/downloads/VanPhongNhe_Windows_x64.zip
           curl -fL --retry 3 -o "VanPhongNhe-$V-macOS.zip"       https://congcu365.com/downloads/VanPhongNhe_macOS.zip
           curl -fL --retry 3 -o "VanPhongNhe-$V.apk"             https://congcu365.com/downloads/VanPhongNhe.apk
+          curl -fL --retry 3 -o "VanPhongNhe-$V-Linux-x64.tar.gz" https://congcu365.com/downloads/VanPhongNhe_Linux_x64.tar.gz
+          curl -fL --retry 3 -o "VanPhongNhe-$V-Linux-amd64.deb"  https://congcu365.com/downloads/van-phong-nhe_amd64.deb
           # kiểm tra bộ cài đúng phiên bản: tệp APK phải chứa số phiên bản mới
           if ! unzip -p "VanPhongNhe-$V.apk" AndroidManifest.xml >/dev/null 2>&1; then echo "Tệp APK hỏng"; exit 1; fi
           # Bộ tài liệu (nếu latest.json có khai báo files.docs)
@@ -69,17 +71,18 @@ jobs:
             echo "- Windows 10/11 64-bit: VanPhongNhe-$V-Windows-x64.zip (giải nén, chạy VanPhongNhe.exe)"
             echo "- macOS 12 trở lên, chip Apple và Intel: VanPhongNhe-$V-macOS.zip (lần đầu mở bằng Chay_VanPhongNhe.command)"
             echo "- Android 8.0 trở lên: VanPhongNhe-$V.apk"
+            echo "- Linux 64-bit (Ubuntu, Debian): VanPhongNhe-$V-Linux-amd64.deb (cài bằng \`sudo apt install ./tệp.deb\`), hoặc bản nén VanPhongNhe-$V-Linux-x64.tar.gz"
             [ -f "VanPhongNhe-$V-TaiLieu.zip" ] && echo "- Bộ tài liệu (hướng dẫn sử dụng, câu hỏi thường gặp, chính sách): VanPhongNhe-$V-TaiLieu.zip"
             echo "- Trang tải, hướng dẫn: https://congcu365.com/van-phong-nhe/"
             echo
             echo "## Có gì mới"
             jq -r '.notes[] | "- " + .' ../latest.json
           } > notes.md
-          FILES=("VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" SHA256SUMS.txt)
+          FILES=("VanPhongNhe-$V-Windows-x64.zip" "VanPhongNhe-$V-macOS.zip" "VanPhongNhe-$V.apk" "VanPhongNhe-$V-Linux-x64.tar.gz" "VanPhongNhe-$V-Linux-amd64.deb" SHA256SUMS.txt)
           [ -f "VanPhongNhe-$V-TaiLieu.zip" ] && FILES+=("VanPhongNhe-$V-TaiLieu.zip")
           if [ "${{ steps.v.outputs.exists }}" = "1" ]; then
             # thay bộ cài cũ trong Release bằng bộ cài mới trên website
-            gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Ei 'windows|mac|\.apk$|sha256|tailieu' | while read -r n; do gh release delete-asset "v$V" "$n" --repo "$GITHUB_REPOSITORY" -y; done
+            gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Ei 'windows|mac|\.apk$|sha256|tailieu|linux' | while read -r n; do gh release delete-asset "v$V" "$n" --repo "$GITHUB_REPOSITORY" -y; done
             gh release upload "v$V" --repo "$GITHUB_REPOSITORY" --clobber "${FILES[@]}"
             gh release edit "v$V" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
           else
