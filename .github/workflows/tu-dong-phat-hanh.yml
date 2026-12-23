@@ -69,7 +69,7 @@ jobs:
             echo
             echo "## Tải về"
             echo "- Windows 10/11 64-bit: VanPhongNhe-$V-Windows-x64.zip (giải nén, chạy VanPhongNhe.exe)"
-            echo "- macOS 12 trở lên, chip Apple và Intel: VanPhongNhe-$V-macOS.zip (lần đầu mở bằng Chay_VanPhongNhe.command)"
+            echo "- macOS 13 trở lên, chip Apple và Intel: VanPhongNhe-$V-macOS.zip (lần đầu mở bằng Chay_VanPhongNhe.command)"
             echo "- Android 8.0 trở lên: VanPhongNhe-$V.apk"
             echo "- Linux 64-bit (Ubuntu, Debian): VanPhongNhe-$V-Linux-amd64.deb (cài bằng \`sudo apt install ./tệp.deb\`), hoặc bản nén VanPhongNhe-$V-Linux-x64.tar.gz"
             [ -f "VanPhongNhe-$V-TaiLieu.zip" ] && echo "- Bộ tài liệu (hướng dẫn sử dụng, câu hỏi thường gặp, chính sách): VanPhongNhe-$V-TaiLieu.zip"
