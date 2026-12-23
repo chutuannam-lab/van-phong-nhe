@@ -17,31 +17,32 @@
   </Dependencies>
   <Resources>
     <Resource Language="vi-VN" />
+    <Resource Language="en-US" />
   </Resources>
   <Applications>
     <Application Id="VanPhongNhe" Executable="VanPhongNhe.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Văn Phòng Nhẹ" Description="Soạn văn bản chuẩn thể thức, bảng tính, trình chiếu, xem PDF; chạy không cần mạng"
+      <uap:VisualElements DisplayName="Văn Phòng Nhẹ" Description="Free offline office suite: documents, spreadsheets, presentations, PDF. Bộ văn phòng miễn phí, chạy không cần mạng"
         BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="Văn Phòng Nhẹ" />
       </uap:VisualElements>
       <Extensions>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="vanban">
-            <uap:DisplayName>Văn bản</uap:DisplayName>
+            <uap:DisplayName>Document (Văn bản)</uap:DisplayName>
             <uap:Logo>Assets\van-ban.png</uap:Logo>
             <uap:SupportedFileTypes><uap:FileType>.docx</uap:FileType><uap:FileType>.doc</uap:FileType><uap:FileType>.rtf</uap:FileType><uap:FileType>.odt</uap:FileType></uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="bangtinh">
-            <uap:DisplayName>Bảng tính</uap:DisplayName>
+            <uap:DisplayName>Spreadsheet (Bảng tính)</uap:DisplayName>
             <uap:Logo>Assets\bang-tinh.png</uap:Logo>
             <uap:SupportedFileTypes><uap:FileType>.xlsx</uap:FileType><uap:FileType>.xls</uap:FileType><uap:FileType>.csv</uap:FileType><uap:FileType>.ods</uap:FileType></uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="trinhchieu">
-            <uap:DisplayName>Trình chiếu</uap:DisplayName>
+            <uap:DisplayName>Presentation (Trình chiếu)</uap:DisplayName>
             <uap:Logo>Assets\trinh-chieu.png</uap:Logo>
             <uap:SupportedFileTypes><uap:FileType>.pptx</uap:FileType><uap:FileType>.ppt</uap:FileType><uap:FileType>.odp</uap:FileType></uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
