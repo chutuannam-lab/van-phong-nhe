@@ -6,7 +6,7 @@ Bộ công cụ văn phòng gọn nhẹ, miễn phí, chạy ngoại tuyến cho
 
 Bản mới nhất ở mục [Releases](https://github.com/chutuannam-lab/van-phong-nhe/releases/latest) hoặc trang [congcu365.com/van-phong-nhe](https://congcu365.com/van-phong-nhe/). Trên Windows nên cài từ [Microsoft Store](https://apps.microsoft.com/detail/9NWR0W9MF3PN): không có cảnh báo, tự cập nhật.
 
-Phiên bản hiện hành: 1.4.0. Giao diện tiếng Việt và tiếng Anh, đổi bằng nút EN, VI ở góc trên bên phải.
+Phiên bản hiện hành: 1.4.1. Giao diện tiếng Việt và tiếng Anh, đổi bằng nút EN, VI ở góc trên bên phải.
 
 **English:** Văn Phòng Nhẹ is a free, offline office suite (documents, spreadsheets, presentations, PDF) for Windows, macOS, Linux and Android. It opens and saves Word, Excel, PowerPoint and OpenDocument files. On Windows, install it from [Microsoft Store](https://apps.microsoft.com/detail/9NWR0W9MF3PN). The interface starts in English outside Vietnam; click EN or VI at the top right to switch.
 
