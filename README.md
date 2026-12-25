@@ -6,7 +6,7 @@ Bộ công cụ văn phòng gọn nhẹ, miễn phí, chạy ngoại tuyến cho
 
 Bản mới nhất ở mục [Releases](https://github.com/chutuannam-lab/van-phong-nhe/releases/latest) hoặc trang [congcu365.com/van-phong-nhe](https://congcu365.com/van-phong-nhe/). Trên Windows nên cài từ [Microsoft Store](https://apps.microsoft.com/detail/9NWR0W9MF3PN): không có cảnh báo, tự cập nhật.
 
-Phiên bản hiện hành: 1.4.1. Giao diện tiếng Việt và tiếng Anh, đổi bằng nút EN, VI ở góc trên bên phải.
+Phiên bản hiện hành: 1.4.2. Giao diện tiếng Việt và tiếng Anh, đổi bằng nút EN, VI ở góc trên bên phải.
 
 **English:** Văn Phòng Nhẹ is a free, offline office suite (documents, spreadsheets, presentations, PDF) for Windows, macOS, Linux and Android. It opens and saves Word, Excel, PowerPoint and OpenDocument files. On Windows, install it from [Microsoft Store](https://apps.microsoft.com/detail/9NWR0W9MF3PN). The interface starts in English outside Vietnam; click EN or VI at the top right to switch.
 
@@ -21,10 +21,11 @@ Bản nén cho Windows và bản macOS chưa ký số nhà phát hành nên lầ
 
 ## Có gì
 
-- **Văn bản:** kho mẫu theo NĐ 30/2020, HD 05 và mẫu Mặt trận; chuẩn hóa thể thức một lần bấm (phần đầu, tên loại – trích yếu, Kính gửi, khổ nội dung căn đều, lùi 1 tab, không để dòng cuối 1 chữ, khoảng ký); dựng lại văn bản mất hết định dạng; bộ thể thức riêng của cơ quan; rà soát văn phong theo từng loại văn bản; 6 phông tiếng Việt kèm sẵn, nạp thêm phông từ tệp; viết tắt bằng chuột phải (SKHCN, SKH&CN); chú thích cuối trang cỡ 10 như Word; soát lỗi văn phong; bảng biểu kéo mọi cạnh, chèn hàng, cột bằng dấu ⊕; hình vẽ để minh họa, vẽ hình học; xem trước khi in; phím tắt quen dùng như Word, Excel (Ctrl + / xem bảng phím tắt); Lưu thẳng vào tệp đang mở, Lưu thành mới hỏi nơi lưu; lưu Word (.docx), OpenDocument (.odt).
-- **Bảng tính:** công thức thông dụng, tổng hợp số liệu từ nhiều tệp, tự nới cột, tự căn khổ giấy; lưu Excel (.xlsx), OpenDocument (.ods).
+- **Văn bản:** kho mẫu theo NĐ 30/2020, HD 05 và mẫu Mặt trận; mở tệp giữ nguyên như Word; một nút Rà soát báo lỗi thể thức, chính tả, số liệu, văn phong rồi sửa từng chỗ hoặc sửa hết (phần đầu, tên loại – trích yếu, Kính gửi, khổ nội dung căn đều, lùi 1 tab, không để dòng cuối 1 chữ, khoảng ký); dựng lại văn bản mất hết định dạng; bộ thể thức riêng của cơ quan; rà soát văn phong theo từng loại văn bản; 6 phông tiếng Việt kèm sẵn, nạp thêm phông từ tệp; viết tắt bằng chuột phải (SKHCN, SKH&CN); chú thích cuối trang cỡ 10 như Word; soát lỗi văn phong; bảng biểu kéo mọi cạnh, chèn hàng, cột bằng dấu ⊕; hình vẽ để minh họa, vẽ hình học; xem trước khi in; phím tắt quen dùng như Word, Excel (Ctrl + / xem bảng phím tắt); Lưu thẳng vào tệp đang mở, Lưu thành mới hỏi nơi lưu; lưu Word (.docx), OpenDocument (.odt).
+- **Bảng tính:** hơn 170 hàm, công thức mảng, tổng hợp số liệu từ nhiều tệp, tự nới cột, tự căn khổ giấy; lưu Excel (.xlsx), OpenDocument (.ods).
 - **Trình chiếu:** bộ mẫu, trình chiếu toàn màn hình; lưu PowerPoint (.pptx), OpenDocument (.odp).
 - **Xem PDF:** chú thích, ký, gộp, tách, đánh số trang, chữ chìm, nén, lưu thành ảnh; chuyển PDF có lớp chữ (kể cả văn bản điện tử ký số) sang Word, Excel không cần OCR; nhận dạng chữ (OCR) tiếng Việt cho bản scan.
+- **Công cụ thêm (ẩn sẵn, bật khi cần):** mẫu giáo dục, trộn đề, sổ điểm, mẫu doanh nghiệp, trích dẫn, sổ văn bản, đối chiếu nhiệm vụ.
 - **Kết nối AI (tùy chọn, tắt sẵn):** OpenRouter, ChatGPT, Claude, Gemini, DeepSeek, MiniMax, Groq, Mistral, Grok, Qwen hoặc AI chạy trên máy; dùng khóa API của chính người dùng; kết quả có bảng so sánh nội dung cũ, mới (phần bỏ bôi đỏ nhạt, phần thêm bôi xanh nhạt); khung Trò chuyện AI viết thẳng vào văn bản; trên máy tính có thể cho Claude Desktop (MCP) đọc, viết vào tài liệu đang mở, tắt sẵn; văn bản có dấu MẬT bị khóa.
 
 ## Quyền riêng tư
